@@ -42,7 +42,7 @@ export class Admin implements OnInit {
 
   // Listes des menus déroulants
   categories = ['Technologie', 'Mode', 'Beauté', 'Maison', 'Loisirs', 'Livres', 'Sport'];
-  occasions = ['Anniversaire', 'Fête des mères', 'Pendaison de crémaillère', 'Noël'];
+  occasions = ['Anniversaire', 'Fête des mères', 'Pendaison de crémaillère', "Fête de fin d'année"];
   interests = [
     'Musique', 'Sport', 'Informatique', 'Mode', 'Bien-être', 'Parfums',
     'Maquillage', 'Décoration', 'Cuisine', 'Lecture', 'Jeux', 'Dessin'

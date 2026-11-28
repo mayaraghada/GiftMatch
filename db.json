@@ -71,7 +71,7 @@
       "name": "Écharpe en laine",
       "category": "Mode",
       "price": 35,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "12-60",
       "interest": "Mode",
       "description": "Une écharpe douce et élégante pour l'hiver.",
@@ -82,7 +82,7 @@
       "name": "Jeu de société",
       "category": "Loisirs",
       "price": 50,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "8-60",
       "interest": "Jeux",
       "description": "Un jeu amusant à partager en famille ou entre amis.",
@@ -104,7 +104,7 @@
       "name": "Clavier mécanique",
       "category": "Technologie",
       "price": 110,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "15-35",
       "interest": "Informatique",
       "description": "Un clavier rétroéclairé confortable pour travailler ou jouer pendant des heures.",
@@ -181,7 +181,7 @@
       "name": "Puzzle 1000 pièces",
       "category": "Loisirs",
       "price": 35,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "10-70",
       "interest": "Jeux",
       "description": "Un puzzle de paysage à assembler seul ou en famille pour de longues soirées.",
@@ -214,7 +214,7 @@
       "name": "Haltères réglables",
       "category": "Sport",
       "price": 70,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "16-50",
       "interest": "Sport",
       "description": "Une paire d'haltères à poids ajustable pour s'entraîner à la maison.",
@@ -236,7 +236,7 @@
       "name": "Batterie externe 20000 mAh",
       "category": "Technologie",
       "price": 60,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "15-60",
       "interest": "Informatique",
       "description": "Une batterie portable qui recharge un téléphone plusieurs fois.",
@@ -269,7 +269,7 @@
       "name": "Pull en laine épais",
       "category": "Mode",
       "price": 75,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "18-60",
       "interest": "Mode",
       "description": "Un pull chaud et confortable, parfait pour les journées d'hiver.",
@@ -297,6 +297,7 @@
       "description": "Un portefeuille fin et solide avec plusieurs compartiments pour les cartes.",
       "image": "images/portefeuille.jpg"
     },
+    
     {
       "id": 28,
       "name": "Crème hydratante bio",
@@ -313,7 +314,7 @@
       "name": "Set de pinceaux maquillage",
       "category": "Beauté",
       "price": 40,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "16-45",
       "interest": "Maquillage",
       "description": "Un kit de 12 pinceaux souples pour un maquillage net et facile.",
@@ -357,7 +358,7 @@
       "name": "Jeu de cartes familial",
       "category": "Loisirs",
       "price": 15,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "7-70",
       "interest": "Jeux",
       "description": "Un jeu de cartes rapide et amusant pour les soirées entre amis ou en famille.",
@@ -401,7 +402,7 @@
       "name": "Coffret bandes dessinées",
       "category": "Livres",
       "price": 25,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "10-40",
       "interest": "Lecture",
       "description": "Un coffret de trois bandes dessinées pleines d'humour et d'aventure.",
@@ -434,20 +435,22 @@
       "name": "Set de bandes de résistance",
       "category": "Sport",
       "price": 35,
-      "occasion": "Noël",
+      "occasion": "Fête de fin d'année",
       "age": "18-55",
       "interest": "Sport",
       "description": "Cinq bandes élastiques de force différente pour s'entraîner partout.",
       "image": "images/bandes.jpg"
     }
   ],
+
   "messages": [
     {
-      "name": "Nouha Mzah",
-      "email": "nouhamzah@gmail.com",
-      "message": "Premier Test",
-      "date": "2026-11-28T17:07:35.970Z",
+      "name": "Ghada Mayara",
+      "email": "mayara.ghada@gmail.com",
+      "message": "test       ",
+      "date": "2026-11-28T20:52:30.545Z",
       "id": 1
     }
   ]
+
 }

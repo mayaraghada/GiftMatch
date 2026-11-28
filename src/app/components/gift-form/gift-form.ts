@@ -16,7 +16,7 @@ export class GiftForm implements OnInit {
   budget: number | null = null;
   interest = '';
 
-  occasions = ['Anniversaire', 'Fête des mères', 'Pendaison de crémaillère', 'Noël'];
+  occasions = ['Anniversaire', 'Fête des mères', 'Pendaison de crémaillère', "Fête de fin d'année"];
 
   // Données
   allGifts: Gift[] = [];
