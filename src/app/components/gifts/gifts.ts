@@ -1,10 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { GiftService } from '../../services/gift';
 import { Gift } from '../../models/gift';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-gifts',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './gifts.html',
   styleUrl: './gifts.css'
 })

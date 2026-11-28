@@ -64,3 +64,20 @@
 .error {
   color: #c0392b;
 }
+
+.all-gifts-btn {
+  display: inline-block;
+  margin: 30px auto 0;
+  padding: 12px 28px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.all-gifts-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+}

@@ -5,9 +5,142 @@
     <h2>⚙️ Gestion des cadeaux</h2>
     <div class="admin-actions">
       <a routerLink="/" class="link">← Accueil</a>
+      <button class="btn-messages" (click)="toggleMessages()">
+        ✉️ Messages des visiteurs
+        @if (showMessages() && messages().length > 0) {
+          <span class="message-count">{{messages().length}}</span>
+        }
+      </button>
       <button class="btn-logout" (click)="logout()">Déconnexion</button>
     </div>
   </div>
+
+   <!-- Messages visiteurs -->
+  @if (showMessages()) {
+    <section class="visitor-messages">
+      <div class="messages-header">
+        <h3>✉️ Messages des visiteurs ({{messages().length}})</h3>
+
+        <div class="messages-actions">
+          <button class="btn-clear-messages" (click)="askClearMessages()" [disabled]="messages().length===0">
+            🗑️ Vider les messages
+          </button>
+
+          <button class="btn-close-messages" (click)="toggleMessages()">Fermer ✕</button>
+        </div>
+      </div>
+      
+      <div class="message-filters">
+        <div class="message-search">
+          <label for="searchMessage">🔎 Rechercher par nom ou e-mail</label>
+          <input
+            id="searchMessage"
+            type="text"
+            placeholder="Nom ou adresse e-mail..."
+            [value]="searchMessage()"
+            (input)="searchMessage.set($any($event.target).value)">
+        </div>
+
+        <div class="message-date-filter">
+          <label for="searchDate">📅 Filtrer par date</label>
+          <input
+            id="searchDate"
+            type="date"
+            [value]="searchDate()"
+            (change)="searchDate.set($any($event.target).value)">
+        </div>
+
+        <button
+          class="btn-reset-filters"
+          (click)="searchMessage.set('');searchDate.set('')">
+          Réinitialiser
+        </button>
+      </div>
+
+      <div class="messages-results">
+        @if (searchMessage() || searchDate()) {
+          <p>{{filteredMessages().length}} résultat(s) trouvé(s) sur {{messages().length}} message(s).</p>
+        } @else {
+          <p>{{messages().length}} message(s) reçu(s) au total.</p>
+        }
+      </div>
+
+      @if (loadingMessages()) {
+        <p>Chargement des messages...</p>
+      }
+
+      @if (messagesError()) {
+        <p class="error">{{messagesError()}}</p>
+      }
+
+      @if (!loadingMessages() && !messagesError()) {
+        @if (messages().length === 0) {
+          <p class="empty-messages">Aucun message reçu pour le moment.</p>
+        } @else if (filteredMessages().length === 0) {
+          <p class="empty-messages">Aucun résultat trouvé.</p>
+        } @else {
+          <div class="messages-list">
+            @for (msg of filteredMessages(); track msg.id) {
+              <article class="visitor-message">
+                <div class="visitor-message-header">
+                  <h4>{{msg.name}}</h4>
+                  <button class="btn-delete-message" (click)="askDeleteMessage(msg)" title="Supprimer ce message">
+                    🗑️
+                  </button>
+                </div>
+
+                <p class="visitor-email">✉️ {{msg.email}}</p>
+                <p class="visitor-content">{{msg.message}}</p>
+                <small>{{formatDate(msg.date)}}</small>
+              </article>
+            }
+          </div>
+        }
+      }
+    </section>
+  }
+
+  @if (showClearConfirmation()) {
+    <div class="confirmation-overlay">
+      <div class="confirmation-box">
+        <h3>🗑️ Vider les messages</h3>
+
+        <p>Voulez-vous vraiment supprimer tous les messages ?</p>
+        <p class="warning-text">Cette action est irréversible.</p>
+
+        <div class="confirmation-actions">
+          <button class="btn-cancel" (click)="cancelClearMessages()" [disabled]="deletingMessages()">
+            Annuler
+          </button>
+
+          <button class="btn-confirm-delete" (click)="confirmClearMessages()" [disabled]="deletingMessages()">
+            {{deletingMessages() ? 'Suppression...' : 'Oui, supprimer'}}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (messageToDelete()) {
+    <div class="confirmation-overlay">
+      <div class="confirmation-box">
+        <h3>🗑️ Supprimer ce message</h3>
+
+        <p>Voulez-vous vraiment supprimer le message de <strong>{{messageToDelete()?.name}}</strong> ?</p>
+        <p class="warning-text">Cette action est irréversible.</p>
+
+        <div class="confirmation-actions">
+          <button class="btn-cancel" (click)="cancelDeleteMessage()" [disabled]="deletingOneMessage()">
+            Annuler
+          </button>
+
+          <button class="btn-confirm-delete" (click)="confirmDeleteMessage()" [disabled]="deletingOneMessage()">
+            {{deletingOneMessage() ? 'Suppression...' : 'Oui, supprimer'}}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 
   <!-- Messages -->
   @if (message()) {

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-contact',
@@ -12,16 +13,31 @@ export class Contact {
   email = '';
   message = '';
   sent = false;      // devient true après un envoi réussi
+  errorMessage='';
+
+  constructor(private http:HttpClient){}
 
   onSubmit(form: NgForm) {
     if (form.invalid) {
       return;        // formulaire invalide : on n'envoie rien
     }
 
-    // Ici, on simulerait l'envoi (API, email...)
-    console.log('Message reçu :', this.name, this.email, this.message);
+    const newMessage={
+      name:this.name,
+      email:this.email,
+      message:this.message,
+      date:new Date().toISOString()
+    };
 
-    this.sent = true;
-    form.resetForm();   // vide les champs et remet l'état à zéro
+    this.http.post('http://localhost:3000/messages',newMessage).subscribe({
+      next:()=>{
+        this.sent=true;
+        this.errorMessage='';
+        form.resetForm();
+      },
+      error:()=>{
+        this.errorMessage="Impossible d'envoyer le message. Réessayez plus tard.";
+      }
+    });
   }
 }

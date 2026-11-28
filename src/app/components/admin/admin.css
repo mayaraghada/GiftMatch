@@ -252,3 +252,341 @@ td.desc {
 .btn-danger:hover {
   background: #c92d2d;
 }
+
+
+/* ---------- Messages des visiteurs ---------- */
+
+.btn-messages {
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:9px 18px;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:0.95rem;
+  font-weight:600;
+  transition:0.2s;
+}
+
+.btn-messages:hover {
+  opacity:0.85;
+  transform:translateY(-2px);
+}
+
+.message-count {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:22px;
+  height:22px;
+  margin-left:6px;
+  padding:0 5px;
+  background:white;
+  color:var(--primary);
+  border-radius:50%;
+  font-size:0.8rem;
+  font-weight:bold;
+}
+
+.visitor-messages {
+  margin:25px 0;
+  padding:25px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 2px 15px rgba(0,0,0,0.08);
+}
+
+.messages-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.messages-header h3 {
+  margin:0;
+  color:var(--primary);
+}
+
+.btn-close-messages {
+  background:transparent;
+  border:1px solid #ccc;
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.btn-close-messages:hover {
+  border-color:var(--primary);
+  color:var(--primary);
+}
+
+.messages-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+
+.visitor-message {
+  padding:20px;
+  background:white;
+  border:1px solid #eee;
+  border-left:4px solid var(--primary);
+  border-radius:14px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.05);
+  transition:0.2s;
+}
+
+.visitor-message:hover {
+  transform:translateY(-3px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.09);
+}
+
+.visitor-message-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px solid #eee;
+}
+
+.visitor-message h4 {
+  margin:0;
+  color:var(--dark);
+  font-size:1.05rem;
+  font-weight:700;
+}
+
+.visitor-email {
+  display:inline-block;
+  margin:14px 0;
+  padding:7px 11px;
+  background:var(--light);
+  color:var(--primary);
+  border-radius:8px;
+  font-size:0.88rem;
+  overflow-wrap:anywhere;
+}
+
+.visitor-content {
+  margin:5px 0 15px;
+  padding:12px;
+  background:#fafafa;
+  border-radius:9px;
+  color:#444;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  min-height:45px;
+}
+
+.visitor-message small {
+  display:block;
+  padding-top:10px;
+  border-top:1px solid #eee;
+  color:#888;
+  font-size:0.82rem;
+}
+
+.empty-messages {
+  text-align:center;
+  padding:25px;
+  color:#777;
+}
+
+/* ---------- Confirmation suppression messages ---------- */
+
+.messages-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.btn-clear-messages {
+  background:#b83232;
+  color:white;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.2s;
+}
+
+.btn-clear-messages:hover {
+  background:#922525;
+}
+
+.btn-clear-messages:disabled {
+  opacity:0.5;
+  cursor:not-allowed;
+}
+
+.confirmation-overlay {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.55);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  padding:20px;
+}
+
+.confirmation-box {
+  width:100%;
+  max-width:420px;
+  background:white;
+  padding:28px;
+  border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.confirmation-box h3 {
+  color:var(--primary);
+  margin:0 0 18px;
+}
+
+.confirmation-box p {
+  color:#444;
+  line-height:1.5;
+}
+
+.warning-text {
+  color:#b83232!important;
+  font-weight:600;
+}
+
+.confirmation-actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.btn-cancel,
+.btn-confirm-delete {
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.btn-cancel {
+  background:#eee;
+  color:#333;
+}
+
+.btn-confirm-delete {
+  background:#b83232;
+  color:white;
+}
+
+.btn-confirm-delete:hover {
+  background:#922525;
+}
+
+.btn-cancel:disabled,
+.btn-confirm-delete:disabled {
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+/* ---------- Suppression individuelle ---------- */
+
+.visitor-message-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.btn-delete-message {
+  background:transparent;
+  border:none;
+  color:#b83232;
+  font-size:1.1rem;
+  cursor:pointer;
+  padding:6px 10px;
+  border-radius:8px;
+  transition:0.2s;
+}
+
+.btn-delete-message:hover {
+  background:#fde8e8;
+  transform:scale(1.1);
+}
+
+/* ---------- Recherche et filtre des messages ---------- */
+
+.message-filters {
+  display:flex;
+  align-items:end;
+  gap:15px;
+  margin:20px 0 25px;
+  flex-wrap:wrap;
+}
+
+.message-search,
+.message-date-filter {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  min-width:220px;
+}
+
+.message-search label,
+.message-date-filter label {
+  font-weight:600;
+  color:var(--dark);
+  font-size:0.9rem;
+}
+
+.message-search input,
+.message-date-filter input {
+  width:100%;
+  box-sizing:border-box;
+  padding:12px 14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  outline:none;
+  font-size:0.95rem;
+  color:var(--dark);
+  background:white;
+  transition:0.2s;
+}
+
+.message-search input:focus,
+.message-date-filter input:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(0,0,0,0.06);
+}
+
+.message-search input::placeholder {
+  color:#999;
+}
+
+.btn-reset-filters {
+  background:#eee;
+  color:#333;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.2s;
+}
+
+.btn-reset-filters:hover {
+  background:#ddd;
+}

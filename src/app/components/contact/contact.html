@@ -5,7 +5,10 @@
   @if (sent) {
     <p class="success">✅ Merci ! Votre message a bien été envoyé.</p>
   }
-
+  
+  @if (errorMessage) {
+    <p class="field-error">{{errorMessage}}</p>
+  }
   <form class="contact-form" #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
 
     <div class="field">

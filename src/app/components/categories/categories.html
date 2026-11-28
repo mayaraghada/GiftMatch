@@ -1,14 +1,54 @@
+
 <section id="categories" class="bg">
   <h2 class="section-title">Catégories</h2>
   <p class="section-subtitle">Explorez les cadeaux par univers</p>
 
-  <div class="grid">
-    @for (cat of categories; track cat.name) { <!--track : identifiant unique de chaque élément-->
-      <div class="card">
-        <span class="icon">{{ cat.icon }}</span>
-        <h3>{{ cat.name }}</h3>
+  <div class="categories-layout" [class.expanded]="selectedCategory()!==null">
+
+    <div class="categories-grid">
+      @for (cat of categories; track cat.name) {
+        <button
+          type="button"
+          class="category-card"
+          [class.selected]="selectedCategory()===cat.name"
+          [class.category-hidden]="selectedCategory()!==null && selectedCategory()!==cat.name"
+          (click)="selectCategory(cat.name)">
+
+          <img [src]="cat.image" [alt]="cat.name">
+          <h3>{{cat.name}}</h3>
+
+        </button>
+      }
+    </div>
+
+    @if (selectedCategory()) {
+      <div class="category-gifts">
+        <h2>Cadeaux - {{selectedCategory()}}</h2>
+
+        @if (filteredGifts().length>0) {
+          <div class="category-gifts-grid">
+            @for (gift of filteredGifts(); track gift.id) {
+              <article class="category-gift-card">
+                <img [src]="gift.image" [alt]="gift.name">
+
+                <div class="gift-info">
+                  <h3>{{gift.name}}</h3>
+                  <p class="gift-price">{{gift.price}} DT</p>
+                  <p>{{gift.description}}</p>
+                  <small>🎯 {{gift.occasion}} · {{gift.interest}}</small>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <p>Aucun cadeau disponible dans cette catégorie.</p>
+        }
       </div>
     }
 
   </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{errorMessage()}}</p>
+  }
 </section>

@@ -440,5 +440,14 @@
       "description": "Cinq bandes élastiques de force différente pour s'entraîner partout.",
       "image": "images/bandes.jpg"
     }
+  ],
+  "messages": [
+    {
+      "name": "Nouha Mzah",
+      "email": "nouhamzah@gmail.com",
+      "message": "Premier Test",
+      "date": "2026-11-28T17:07:35.970Z",
+      "id": 1
+    }
   ]
 }
