@@ -30,12 +30,12 @@
 
     <div class="field">
       <label for="age">🎂 Âge de la personne</label>
-      <input id="age" name="age" type="number" min="0" placeholder="Ex : 25" [(ngModel)]="age">
+      <input id="age" name="age" type="number" min="1" max="120" placeholder="Ex : 25" [(ngModel)]="age">
     </div>
 
     <div class="field">
       <label for="budget">💰 Budget maximum (DT)</label>
-      <input id="budget" name="budget" type="number" min="0" placeholder="Ex : 60" [(ngModel)]="budget">
+      <input id="budget" name="budget" type="number" min="1" placeholder="Ex : 60" [(ngModel)]="budget">
     </div>
 
     <div class="field">
@@ -64,23 +64,28 @@
   </form>
 
   @if (searched) {
-    <div class="results-heading">
+    <div class="results-heading" id="resultats">
       <span>🎁</span>
       <div>
-        <h3 class="results-title">{{ results.length }} idée(s) trouvée(s)</h3>
-        <p>Voici les cadeaux qui correspondent à votre recherche</p>
+        @if (results.length > 0) {
+          <h3 class="results-title">{{ results.length }} idée(s) trouvée(s)</h3>
+          <p>Voici les cadeaux qui correspondent à votre recherche</p>
+        } @else {
+          <h3 class="results-title">Nos suggestions pour vous</h3>
+          <p>Pas de correspondance exacte, mais ces idées pourraient vous plaire</p>
+        }
       </div>
     </div>
 
-    @if (results.length === 0) {
-      <p class="empty">Aucun cadeau ne correspond. Essayez d'élargir vos critères. 🙂</p>
+    @if (results.length === 0 && fallbackMessage) {
+      <p class="empty">{{ fallbackMessage }} 🙂</p>
     }
 
     <div class="gift-grid">
-      @for (gift of results; track gift.id) {
+      @for (gift of displayedGifts; track gift.id) {
         <div class="gift-card">
           <div class="gift-image">
-            <img [src]="gift.image" [alt]="gift.name">
+            <img [src]="gift.image" [alt]="gift.name" (error)="onImageError($event)">
             <span class="badge">{{ gift.category }}</span>
           </div>
 

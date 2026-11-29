@@ -17,7 +17,8 @@
   position:absolute;
   border-radius:50%;
   pointer-events:none;
-  filter:blur(2px);
+  filter:blur(6px);
+  will-change:transform;
 }
 
 .decoration-one {
@@ -26,6 +27,7 @@
   top:-100px;
   left:-80px;
   background:rgba(242,138,160,0.45);
+  animation:float1 18s ease-in-out infinite;
 }
 
 .decoration-two {
@@ -34,6 +36,7 @@
   right:-65px;
   top:80px;
   background:rgba(98,185,237,0.4);
+  animation:float2 22s ease-in-out infinite;
 }
 
 .decoration-three {
@@ -42,6 +45,54 @@
   bottom:-100px;
   left:35%;
   background:rgba(145,201,120,0.4);
+  animation:float3 20s ease-in-out infinite;
+}
+
+.decoration-four {
+  width:210px;
+  height:210px;
+  top:45%;
+  left:8%;
+  background:rgba(185,155,232,0.35);
+  animation:float4 25s ease-in-out infinite;
+}
+
+.decoration-five {
+  width:170px;
+  height:170px;
+  bottom:5%;
+  right:15%;
+  background:rgba(255,174,112,0.4);
+  animation:float5 19s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%,100% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(220px,160px) scale(1.2); }
+}
+
+@keyframes float2 {
+  0%,100% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(-260px,200px) scale(0.9); }
+}
+
+@keyframes float3 {
+  0%,100% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(200px,-230px) scale(1.15); }
+}
+
+@keyframes float4 {
+  0%,100% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(-120px,-200px) scale(1.1); }
+}
+
+@keyframes float5 {
+  0%,100% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(-250px,-120px) scale(0.85); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .hero-decoration { animation:none; }
 }
 
 .hero-label {

@@ -316,6 +316,10 @@
   margin-bottom:0;
 }
 
+.results-heading {
+  scroll-margin-top: 90px;
+}
+
 @media(max-width:768px) {
   .find-section { padding:65px 20px; }
   .search-form { padding:25px; }
