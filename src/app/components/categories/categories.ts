@@ -1,4 +1,3 @@
-
 import { Component, OnInit, signal } from '@angular/core';
 import { GiftService } from '../../services/gift';
 import { Gift } from '../../models/gift';

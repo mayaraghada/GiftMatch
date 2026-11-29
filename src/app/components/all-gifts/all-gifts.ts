@@ -2,12 +2,13 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Header } from '../header/header';
+import { Footer } from '../footer/footer';
 import { GiftService } from '../../services/gift';
 import { Gift } from '../../models/gift';
 
 @Component({
   selector: 'app-all-gifts',
-  imports: [FormsModule, RouterLink, Header],
+  imports: [FormsModule, RouterLink, Header, Footer],
   templateUrl: './all-gifts.html',
   styleUrl: './all-gifts.css'
 })
@@ -20,16 +21,16 @@ export class AllGifts implements OnInit {
 
   categories = ['Technologie', 'Mode', 'Beauté', 'Maison', 'Loisirs', 'Livres', 'Sport'];
 
-  constructor(private giftService: GiftService) {}
+  constructor(private giftService:GiftService) {}
 
   ngOnInit() {
     this.giftService.getGifts().subscribe({
-      next: (data) => {
+      next:(data)=>{
         this.gifts.set(data);
         this.filteredGifts.set(data);
         this.loading.set(false);
       },
-      error: () => {
+      error:()=>{
         this.loading.set(false);
         console.log('Impossible de charger les cadeaux.');
       }
@@ -37,7 +38,7 @@ export class AllGifts implements OnInit {
   }
 
   filterGifts() {
-    const filtered = this.gifts().filter(gift => {
+    const filtered = this.gifts().filter(gift=>{
       const matchesName = gift.name.toLowerCase().includes(this.searchTerm.toLowerCase());
       const matchesCategory = this.selectedCategory === '' || gift.category === this.selectedCategory;
 

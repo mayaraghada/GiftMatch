@@ -1,7 +1,8 @@
-
 <section id="categories" class="bg">
-  <h2 class="section-title">Catégories</h2>
-  <p class="section-subtitle">Explorez les cadeaux par univers</p>
+  <span class="categories-label">🌈 EXPLOREZ NOS UNIVERS</span>
+
+  <h2 class="section-title">Nos catégories</h2>
+  <p class="section-subtitle">Choisissez un univers et trouvez le cadeau idéal</p>
 
   <div class="categories-layout" [class.expanded]="selectedCategory()!==null">
 
@@ -14,16 +15,23 @@
           [class.category-hidden]="selectedCategory()!==null && selectedCategory()!==cat.name"
           (click)="selectCategory(cat.name)">
 
-          <img [src]="cat.image" [alt]="cat.name">
-          <h3>{{cat.name}}</h3>
+          <div class="category-image">
+            <img [src]="cat.image" [alt]="cat.name">
+            <span class="category-arrow">→</span>
+          </div>
 
+          <h3>{{cat.name}}</h3>
         </button>
       }
     </div>
 
     @if (selectedCategory()) {
       <div class="category-gifts">
-        <h2>Cadeaux - {{selectedCategory()}}</h2>
+        <div class="category-gifts-header">
+          <span>🎁 SÉLECTION</span>
+          <h2>Cadeaux - {{selectedCategory()}}</h2>
+          <p>Découvrez nos idées dans cet univers</p>
+        </div>
 
         @if (filteredGifts().length>0) {
           <div class="category-gifts-grid">
@@ -41,7 +49,7 @@
             }
           </div>
         } @else {
-          <p>Aucun cadeau disponible dans cette catégorie.</p>
+          <p class="empty-category">Aucun cadeau disponible dans cette catégorie.</p>
         }
       </div>
     }

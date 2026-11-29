@@ -297,7 +297,6 @@
       "description": "Un portefeuille fin et solide avec plusieurs compartiments pour les cartes.",
       "image": "images/portefeuille.jpg"
     },
-    
     {
       "id": 28,
       "name": "Crème hydratante bio",
@@ -442,7 +441,6 @@
       "image": "images/bandes.jpg"
     }
   ],
-
   "messages": [
     {
       "name": "Ghada Mayara",
@@ -450,7 +448,13 @@
       "message": "test       ",
       "date": "2026-11-28T20:52:30.545Z",
       "id": 1
+    },
+    {
+      "name": "Nouha Mzah",
+      "email": "nouhamzah@gmail.com",
+      "message": "Test       ",
+      "date": "2026-11-29T00:29:37.289Z",
+      "id": 2
     }
   ]
-
 }

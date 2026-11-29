@@ -1,49 +1,93 @@
 <app-header></app-header>
 
 <section class="all-gifts-section">
-  <h2 class="section-title">Tous nos cadeaux 🎁</h2>
-  <p class="section-subtitle">Découvrez toutes nos idées cadeaux</p>
+
+  <div class="gifts-hero">
+    <span class="hero-label">🌈 NOTRE UNIVERS DE CADEAUX</span>
+    <h1>Tous nos cadeaux 🎁</h1>
+    <p>Des idées originales pour toutes les personnes et toutes les occasions.</p>
+
+    <div class="hero-decorations">
+      <span>🎀</span>
+      <span>✨</span>
+      <span>💝</span>
+      <span>🎁</span>
+    </div>
+  </div>
 
   <a routerLink="/" class="back-link">← Retour à l'accueil</a>
 
-  <div class="filters">
-    <input
-      type="text"
-      placeholder="Rechercher un cadeau..."
-      [(ngModel)]="searchTerm"
-      (input)="filterGifts()">
+  <div class="catalog-container">
 
-    <select [(ngModel)]="selectedCategory" (change)="filterGifts()">
-      <option value="">Toutes les catégories</option>
-      @for (category of categories; track category) {
-        <option [value]="category">{{ category }}</option>
-      }
-    </select>
-  </div>
+    <div class="catalog-heading">
+      <div>
+        <span class="catalog-label">TROUVEZ VOTRE COUP DE CŒUR</span>
+        <h2>Explorez notre collection</h2>
+        <p>Recherchez un cadeau ou choisissez une catégorie.</p>
+      </div>
+      <span class="catalog-icon">🛍️</span>
+    </div>
 
-  @if (loading()) {
-    <p class="empty">Chargement des cadeaux...</p>
-  } @else {
-    <p class="result-count">{{ filteredGifts().length }} cadeau(x) trouvé(s)</p>
+    <div class="filters">
+      <div class="search-box">
+        <span>🔍</span>
+        <input
+          type="text"
+          placeholder="Rechercher un cadeau..."
+          [(ngModel)]="searchTerm"
+          (input)="filterGifts()">
+      </div>
 
-    @if (filteredGifts().length === 0) {
-      <p class="empty">Aucun cadeau trouvé. Essayez une autre recherche.</p>
-    }
+      <div class="category-filter">
+        <span>🎨</span>
+        <select [(ngModel)]="selectedCategory" (change)="filterGifts()">
+          <option value="">Toutes les catégories</option>
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+    </div>
 
-    <div class="gift-grid">
-      @for (gift of filteredGifts(); track gift.id) {
-        <div class="gift-card">
-          <img [src]="gift.image" [alt]="gift.name">
+    @if (loading()) {
+      <p class="empty">✨ Chargement des cadeaux...</p>
+    } @else {
+      <div class="result-count">
+        <span>🎁</span>
+        {{ filteredGifts().length }} cadeau(x) trouvé(s)
+      </div>
 
-          <div class="gift-body">
-            <span class="badge">{{ gift.category }}</span>
-            <h3>{{ gift.name }}</h3>
-            <p class="price">{{ gift.price }} DT</p>
-            <p class="desc">{{ gift.description }}</p>
-            <p class="why">🎯 {{ gift.occasion }} · {{ gift.interest }}</p>
-          </div>
+      @if (filteredGifts().length === 0) {
+        <div class="empty-box">
+          <span>🔎</span>
+          <h3>Aucun cadeau trouvé</h3>
+          <p>Essayez une autre recherche ou choisissez une autre catégorie.</p>
         </div>
       }
-    </div>
-  }
+
+      <div class="gift-grid">
+        @for (gift of filteredGifts(); track gift.id) {
+          <article class="gift-card">
+            <div class="gift-image">
+              <img [src]="gift.image" [alt]="gift.name">
+              <span class="badge">{{ gift.category }}</span>
+            </div>
+
+            <div class="gift-body">
+              <h3>{{ gift.name }}</h3>
+              <p class="price">{{ gift.price }} DT</p>
+              <p class="desc">{{ gift.description }}</p>
+              <div class="gift-details">
+                <span>🎯 {{ gift.occasion }}</span>
+                <span>💡 {{ gift.interest }}</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+
+  </div>
 </section>
+
+<app-footer></app-footer>

@@ -1,21 +1,54 @@
 <app-header></app-header>
 
 <section id="accueil" class="hero">
-  <h1>🎁 {{ appName }}</h1>
-  <h2>{{ slogan }}</h2>
-  <p>
-    {{ appName }} vous aide à trouver des idées de cadeaux adaptées à la personne,
-    à l'occasion, au budget et aux préférences.
-  </p>
-  <ol class="steps">
-    <li>1. Remplissez le formulaire</li>
-    <li>2. Découvrez les idées proposées</li>
-    <li>3. Faites plaisir !</li>
-  </ol>
-  <a href="#trouver" class="btn">Trouver un cadeau</a>
+  <div class="hero-decoration decoration-one"></div>
+  <div class="hero-decoration decoration-two"></div>
+  <div class="hero-decoration decoration-three"></div>
+
+  <div class="hero-content">
+    <span class="hero-label">✨ LE PLAISIR D'OFFRIR</span>
+
+    <h1 class="home-logo">
+      <img src="images/logo-giftmatch.png" alt="Logo GiftMatch">
+      GiftMatch
+    </h1>
+
+    <h2>{{ slogan }}</h2>
+
+    <p>
+      {{ appName }} vous aide à trouver des idées de cadeaux adaptées à la personne,
+      à l'occasion, au budget et aux préférences.
+    </p>
+
+    <a href="#trouver" class="btn hero-btn">
+      Trouver un cadeau <span>→</span>
+    </a>
+
+    <div class="steps">
+      <div class="step-card step-one">
+        <span class="step-number">01</span>
+        <span class="step-icon">📝</span>
+        <h3>Remplissez le formulaire</h3>
+      </div>
+
+      <div class="step-card step-two">
+        <span class="step-number">02</span>
+        <span class="step-icon">🎁</span>
+        <h3>Découvrez les idées proposées</h3>
+      </div>
+
+      <div class="step-card step-three">
+        <span class="step-number">03</span>
+        <span class="step-icon">💖</span>
+        <h3>Faites plaisir !</h3>
+      </div>
+    </div>
+  </div>
 </section>
 
 <app-gifts></app-gifts>
 <app-categories></app-categories>
 <app-gift-form></app-gift-form>
 <app-contact></app-contact>
+
+<app-footer></app-footer>

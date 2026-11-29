@@ -1,5 +1,4 @@
 //Un service est une classe spécialisée dans une mission précise. Ici, sa mission est : parler à l'API pour récupérer et envoyer les cadeaux.
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';

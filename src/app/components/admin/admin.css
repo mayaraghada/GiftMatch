@@ -1,275 +1,101 @@
+/* ---------- PAGE ADMIN ---------- */
+
 .admin-page {
-  width: 100%;
-  max-width: 1200px;
-  margin: 30px auto;
-  padding: 20px;
-  box-sizing: border-box;
+  width:100%;
+  max-width:1400px;
+  margin:35px auto;
+  padding:25px;
+  box-sizing:border-box;
+  color:#30283E;
 }
 
+.admin-page button,
+.admin-page input,
+.admin-page select,
+.admin-page textarea {
+  font:inherit;
+}
+
+.admin-page button {
+  cursor:pointer;
+  transition:all 0.25s ease;
+}
+
+.admin-page button:disabled {
+  opacity:0.55;
+  cursor:not-allowed;
+}
+
+/* ---------- EN-TETE ---------- */
+
 .admin-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom:30px;
+  padding:25px 30px;
+  border-radius:22px;
+  background:linear-gradient(115deg,#F28AA0,#FFAE70,#FFD84D);
+  box-shadow:0 8px 22px rgba(242,138,160,0.18);
 }
 
 .admin-header h2 {
-  margin: 0;
+  margin:0;
+  color:#30283E;
+  font-size:1.8rem;
+  font-weight:900;
 }
 
 .admin-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
-.link {
-  color: var(--primary);
-  text-decoration: none;
+.admin-page .link {
+  color:#30283E;
+  text-decoration:none;
+  font-weight:800;
+  padding:10px 15px;
+  border-radius:22px;
+  transition:all 0.25s ease;
+}
+
+.admin-page .link:hover {
+  background:rgba(255,255,255,0.55);
 }
 
 .btn-logout,
-.btn-cancel {
-  background: transparent;
-  border: 2px solid #ccc;
-  color: #666;
-  padding: 8px 22px;
-  border-radius: 25px;
-  cursor: pointer;
+.btn-messages {
+  border:none;
+  padding:11px 18px;
+  border-radius:25px;
+  font-size:0.9rem;
+  font-weight:800;
 }
 
-.btn-logout:hover,
-.btn-cancel:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+.btn-logout {
+  background:#30283E;
+  color:#FFFFFF;
 }
 
-.success {
-  padding: 12px;
-  background: #e6f7ec;
-  color: #1e7a3c;
-  border-radius: 12px;
-  font-weight: 600;
+.btn-logout:hover {
+  background:#51406C;
+  transform:translateY(-2px);
 }
-
-.error {
-  padding: 12px;
-  background: #fdecea;
-  color: #c0392b;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-/* ---------- Formulaire ---------- */
-.gift-form {
-  margin: 25px 0;
-  padding: 25px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-  scroll-margin-top: 20px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field.full {
-  grid-column: 1 / -1;
-}
-
-label {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-input,
-select,
-textarea {
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-family: inherit;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
-.field-error {
-  color: #c0392b;
-}
-
-.form-actions {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-/* ---------- Filtre (au-dessus du tableau, à droite) ---------- */
-.filters {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 25px;
-  margin-bottom: 15px;
-  max-width: 100%;
-}
-
-/* ---------- Tableau ---------- */
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-}
-
-table {
-  width: 100%;
-  min-width: 900px;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-}
-
-td:nth-child(7) {
-  white-space: nowrap;
-}
-
-th {
-  background: var(--light);
-  color: var(--primary);
-}
-
-td img {
-  width: 50px;
-  height: 50px;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #eee;
-}
-
-td.desc {
-  max-width: 250px;
-  font-size: 0.9rem;
-  color: #666;
-}
-
-.row-actions {
-  white-space: nowrap;
-}
-
-.btn-edit,
-.btn-delete {
-  border: none;
-  background: transparent;
-  font-size: 1.2rem;
-  cursor: pointer;
-  padding: 4px 8px;
-}
-
-.btn-edit:hover,
-.btn-delete:hover {
-  transform: scale(1.2);
-}
-
-
-/* ---------- Fenêtre de confirmation ---------- */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;                              /* couvre tout l'écran */
-  background: rgba(45, 42, 62, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 20px;
-}
-
-.modal {
-  background: white;
-  border-radius: 20px;
-  padding: 30px;
-  max-width: 400px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-}
-
-.modal-icon {
-  font-size: 2.5rem;
-}
-
-.modal h3 {
-  margin: 10px 0;
-  color: var(--dark);
-}
-
-.modal p {
-  color: #666;
-  margin-bottom: 25px;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-}
-
-.btn-danger {
-  background: #e63e3e;
-  color: white;
-  border: none;
-  padding: 10px 26px;
-  border-radius: 25px;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.btn-danger:hover {
-  background: #c92d2d;
-}
-
-
-/* ---------- Messages des visiteurs ---------- */
 
 .btn-messages {
-  background:var(--primary);
-  color:white;
-  border:none;
-  padding:9px 18px;
-  border-radius:25px;
-  cursor:pointer;
-  font-size:0.95rem;
-  font-weight:600;
-  transition:0.2s;
+  background:#FFFFFF;
+  color:#7956A8;
+  box-shadow:0 4px 12px rgba(48,40,62,0.08);
 }
 
 .btn-messages:hover {
-  opacity:0.85;
+  background:#F2ECFF;
   transform:translateY(-2px);
 }
 
@@ -277,23 +103,310 @@ td.desc {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:22px;
-  height:22px;
+  min-width:23px;
+  height:23px;
   margin-left:6px;
   padding:0 5px;
-  background:white;
-  color:var(--primary);
   border-radius:50%;
+  background:#FFD84D;
+  color:#30283E;
   font-size:0.8rem;
-  font-weight:bold;
+  font-weight:900;
 }
+
+/* ---------- MESSAGES ET NOTIFICATIONS ---------- */
+
+.admin-page .success,
+.admin-page .error {
+  margin:18px 0;
+  padding:14px 18px;
+  border-radius:12px;
+  font-weight:700;
+}
+
+.admin-page .success {
+  background:#E8F6DF;
+  color:#427D35;
+  border-left:5px solid #91C978;
+}
+
+.admin-page .error {
+  background:#FDECEC;
+  color:#B83232;
+  border-left:5px solid #E66B6B;
+}
+
+/* ---------- BOUTON AJOUTER ---------- */
+
+.admin-page > .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:5px 0 20px;
+  padding:13px 24px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(110deg,#B99BE8,#62B9ED);
+  color:#30283E;
+  font-size:0.95rem;
+  font-weight:850;
+  box-shadow:0 6px 16px rgba(185,155,232,0.22);
+}
+
+.admin-page > .btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(98,185,237,0.25);
+}
+
+/* ---------- FORMULAIRE CADEAU ---------- */
+
+.gift-form {
+  margin:20px 0 30px;
+  padding:30px;
+  border:1px solid #F0E5F5;
+  border-radius:22px;
+  background:#FFFFFF;
+  box-shadow:0 8px 25px rgba(48,40,62,0.07);
+  scroll-margin-top:20px;
+}
+
+.gift-form h3 {
+  margin:0 0 25px;
+  padding-bottom:15px;
+  border-bottom:3px solid #F2ECFF;
+  color:#7956A8;
+  font-size:1.4rem;
+  font-weight:900;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+.admin-page .field label {
+  color:#30283E;
+  font-size:0.92rem;
+  font-weight:800;
+}
+
+.admin-page .field input,
+.admin-page .field select,
+.admin-page .field textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:12px 14px;
+  border:2px solid #E9E1F2;
+  border-radius:11px;
+  outline:none;
+  background:#FFFCFF;
+  color:#30283E;
+  font-size:0.95rem;
+  transition:all 0.25s ease;
+}
+
+.admin-page .field input:focus,
+.admin-page .field select:focus,
+.admin-page .field textarea:focus {
+  border-color:#B99BE8;
+  background:#FFFFFF;
+  box-shadow:0 0 0 4px rgba(185,155,232,0.14);
+}
+
+.admin-page .field textarea {
+  resize:vertical;
+  min-height:100px;
+}
+
+.admin-page .field-error {
+  color:#C0392B;
+  font-size:0.82rem;
+  font-weight:700;
+}
+
+.form-actions {
+  display:flex;
+  justify-content:flex-start;
+  gap:12px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.admin-page .form-actions .btn {
+  padding:11px 25px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(110deg,#F28AA0,#FFAE70);
+  color:#30283E;
+  font-weight:850;
+}
+
+.admin-page .form-actions .btn:hover {
+  transform:translateY(-2px);
+}
+
+.admin-page .btn-cancel {
+  padding:10px 22px;
+  border:2px solid #DCD0E9;
+  border-radius:25px;
+  background:#FFFFFF;
+  color:#7956A8;
+  font-weight:800;
+}
+
+.admin-page .btn-cancel:hover {
+  border-color:#B99BE8;
+  background:#F2ECFF;
+}
+
+/* ---------- FILTRE CATEGORIE ---------- */
+
+.filters {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin:30px 0 15px;
+}
+
+.admin-page .filters select {
+  min-width:230px;
+  padding:12px 15px;
+  border:2px solid #E9E1F2;
+  border-radius:12px;
+  background:#FFFFFF;
+  color:#30283E;
+  outline:none;
+  font-size:0.93rem;
+}
+
+.admin-page .filters select:focus {
+  border-color:#B99BE8;
+  box-shadow:0 0 0 3px rgba(185,155,232,0.14);
+}
+
+/* ---------- TABLEAU DES CADEAUX ---------- */
+
+.table-wrapper {
+  width:100%;
+  overflow-x:auto;
+  border:1px solid #F0E5F5;
+  border-radius:18px;
+  background:#FFFFFF;
+  box-shadow:0 7px 23px rgba(48,40,62,0.07);
+}
+
+.admin-page table {
+  width:100%;
+  min-width:950px;
+  border-collapse:collapse;
+}
+
+.admin-page th,
+.admin-page td {
+  padding:14px 12px;
+  border-bottom:1px solid #F0EAF3;
+  text-align:left;
+  vertical-align:middle;
+  font-size:0.9rem;
+}
+
+.admin-page th {
+  background:#F2ECFF;
+  color:#7956A8;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.admin-page tbody tr {
+  transition:background 0.2s ease;
+}
+
+.admin-page tbody tr:nth-child(even) {
+  background:#FFFCFF;
+}
+
+.admin-page tbody tr:hover {
+  background:#FFF4F5;
+}
+
+.admin-page tbody tr:last-child td {
+  border-bottom:none;
+}
+
+.admin-page td:nth-child(7) {
+  white-space:nowrap;
+}
+
+.admin-page td img {
+  display:block;
+  width:55px;
+  height:55px;
+  object-fit:cover;
+  border-radius:11px;
+  background:#F2ECFF;
+}
+
+.admin-page td.desc {
+  max-width:250px;
+  color:#62596B;
+  font-size:0.86rem;
+  line-height:1.5;
+}
+
+.row-actions {
+  white-space:nowrap;
+}
+
+.btn-edit,
+.btn-delete {
+  width:36px;
+  height:36px;
+  margin:2px;
+  border:none;
+  border-radius:10px;
+  font-size:1rem;
+}
+
+.btn-edit {
+  background:#FFF0B8;
+}
+
+.btn-edit:hover {
+  background:#FFD84D;
+  transform:translateY(-2px);
+}
+
+.btn-delete {
+  background:#FDE8E8;
+}
+
+.btn-delete:hover {
+  background:#F5B7B7;
+  transform:translateY(-2px);
+}
+
+/* ---------- MESSAGES DES VISITEURS ---------- */
 
 .visitor-messages {
   margin:25px 0;
-  padding:25px;
-  background:white;
-  border-radius:16px;
-  box-shadow:0 2px 15px rgba(0,0,0,0.08);
+  padding:28px;
+  border:1px solid #E9E1F2;
+  border-radius:22px;
+  background:#FFFFFF;
+  box-shadow:0 8px 25px rgba(48,40,62,0.07);
 }
 
 .messages-header {
@@ -301,102 +414,16 @@ td.desc {
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:20px;
+  gap:15px;
+  margin-bottom:22px;
 }
 
 .messages-header h3 {
   margin:0;
-  color:var(--primary);
+  color:#7956A8;
+  font-size:1.25rem;
+  font-weight:900;
 }
-
-.btn-close-messages {
-  background:transparent;
-  border:1px solid #ccc;
-  padding:8px 16px;
-  border-radius:20px;
-  cursor:pointer;
-}
-
-.btn-close-messages:hover {
-  border-color:var(--primary);
-  color:var(--primary);
-}
-
-.messages-list {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:18px;
-}
-
-.visitor-message {
-  padding:20px;
-  background:white;
-  border:1px solid #eee;
-  border-left:4px solid var(--primary);
-  border-radius:14px;
-  box-shadow:0 3px 12px rgba(0,0,0,0.05);
-  transition:0.2s;
-}
-
-.visitor-message:hover {
-  transform:translateY(-3px);
-  box-shadow:0 6px 18px rgba(0,0,0,0.09);
-}
-
-.visitor-message-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding-bottom:12px;
-  border-bottom:1px solid #eee;
-}
-
-.visitor-message h4 {
-  margin:0;
-  color:var(--dark);
-  font-size:1.05rem;
-  font-weight:700;
-}
-
-.visitor-email {
-  display:inline-block;
-  margin:14px 0;
-  padding:7px 11px;
-  background:var(--light);
-  color:var(--primary);
-  border-radius:8px;
-  font-size:0.88rem;
-  overflow-wrap:anywhere;
-}
-
-.visitor-content {
-  margin:5px 0 15px;
-  padding:12px;
-  background:#fafafa;
-  border-radius:9px;
-  color:#444;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-  min-height:45px;
-}
-
-.visitor-message small {
-  display:block;
-  padding-top:10px;
-  border-top:1px solid #eee;
-  color:#888;
-  font-size:0.82rem;
-}
-
-.empty-messages {
-  text-align:center;
-  padding:25px;
-  color:#777;
-}
-
-/* ---------- Confirmation suppression messages ---------- */
 
 .messages-actions {
   display:flex;
@@ -405,19 +432,31 @@ td.desc {
   flex-wrap:wrap;
 }
 
+.btn-close-messages,
 .btn-clear-messages {
-  background:#b83232;
-  color:white;
+  padding:9px 16px;
   border:none;
-  padding:8px 16px;
-  border-radius:20px;
-  cursor:pointer;
-  font-weight:600;
-  transition:0.2s;
+  border-radius:22px;
+  font-size:0.86rem;
+  font-weight:800;
+}
+
+.btn-close-messages {
+  background:#F2ECFF;
+  color:#7956A8;
+}
+
+.btn-close-messages:hover {
+  background:#DCD0E9;
+}
+
+.btn-clear-messages {
+  background:#FDE8E8;
+  color:#B83232;
 }
 
 .btn-clear-messages:hover {
-  background:#922525;
+  background:#F5B7B7;
 }
 
 .btn-clear-messages:disabled {
@@ -425,114 +464,13 @@ td.desc {
   cursor:not-allowed;
 }
 
-.confirmation-overlay {
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.55);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  z-index:1000;
-  padding:20px;
-}
-
-.confirmation-box {
-  width:100%;
-  max-width:420px;
-  background:white;
-  padding:28px;
-  border-radius:16px;
-  box-shadow:0 8px 30px rgba(0,0,0,0.2);
-  text-align:center;
-}
-
-.confirmation-box h3 {
-  color:var(--primary);
-  margin:0 0 18px;
-}
-
-.confirmation-box p {
-  color:#444;
-  line-height:1.5;
-}
-
-.warning-text {
-  color:#b83232!important;
-  font-weight:600;
-}
-
-.confirmation-actions {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  margin-top:25px;
-  flex-wrap:wrap;
-}
-
-.btn-cancel,
-.btn-confirm-delete {
-  border:none;
-  padding:10px 20px;
-  border-radius:22px;
-  cursor:pointer;
-  font-weight:600;
-}
-
-.btn-cancel {
-  background:#eee;
-  color:#333;
-}
-
-.btn-confirm-delete {
-  background:#b83232;
-  color:white;
-}
-
-.btn-confirm-delete:hover {
-  background:#922525;
-}
-
-.btn-cancel:disabled,
-.btn-confirm-delete:disabled {
-  opacity:0.6;
-  cursor:not-allowed;
-}
-
-/* ---------- Suppression individuelle ---------- */
-
-.visitor-message-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.btn-delete-message {
-  background:transparent;
-  border:none;
-  color:#b83232;
-  font-size:1.1rem;
-  cursor:pointer;
-  padding:6px 10px;
-  border-radius:8px;
-  transition:0.2s;
-}
-
-.btn-delete-message:hover {
-  background:#fde8e8;
-  transform:scale(1.1);
-}
-
-/* ---------- Recherche et filtre des messages ---------- */
+/* ---------- FILTRES DES MESSAGES ---------- */
 
 .message-filters {
   display:flex;
   align-items:end;
   gap:15px;
-  margin:20px 0 25px;
+  margin:20px 0;
   flex-wrap:wrap;
 }
 
@@ -547,9 +485,9 @@ td.desc {
 
 .message-search label,
 .message-date-filter label {
-  font-weight:600;
-  color:var(--dark);
-  font-size:0.9rem;
+  color:#30283E;
+  font-size:0.88rem;
+  font-weight:800;
 }
 
 .message-search input,
@@ -557,36 +495,443 @@ td.desc {
   width:100%;
   box-sizing:border-box;
   padding:12px 14px;
-  border:1px solid #ddd;
-  border-radius:10px;
+  border:2px solid #E9E1F2;
+  border-radius:11px;
   outline:none;
-  font-size:0.95rem;
-  color:var(--dark);
-  background:white;
-  transition:0.2s;
+  background:#FFFCFF;
+  color:#30283E;
+  font-size:0.92rem;
+  transition:all 0.25s ease;
 }
 
 .message-search input:focus,
 .message-date-filter input:focus {
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(0,0,0,0.06);
+  border-color:#B99BE8;
+  box-shadow:0 0 0 3px rgba(185,155,232,0.14);
 }
 
 .message-search input::placeholder {
-  color:#999;
+  color:#A79DAD;
 }
 
 .btn-reset-filters {
-  background:#eee;
-  color:#333;
-  border:none;
   padding:12px 18px;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:600;
-  transition:0.2s;
+  border:none;
+  border-radius:11px;
+  background:#DCD0F5;
+  color:#63478D;
+  font-weight:800;
 }
 
 .btn-reset-filters:hover {
-  background:#ddd;
+  background:#B99BE8;
+  transform:translateY(-2px);
+}
+
+.messages-results {
+  margin:15px 0;
+  padding:11px 15px;
+  border-radius:11px;
+  background:#FFF5DF;
+  color:#795A00;
+  font-size:0.9rem;
+  font-weight:750;
+}
+
+.messages-results p {
+  margin:0;
+}
+
+.messages-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+
+.visitor-message {
+  min-width:0;
+  padding:20px;
+  border:1px solid #EEE5F5;
+  border-left:5px solid #F28AA0;
+  border-radius:15px;
+  background:#FFFCFF;
+  box-shadow:0 4px 13px rgba(48,40,62,0.04);
+  transition:all 0.25s ease;
+}
+
+.visitor-message:nth-child(6n+2) { border-left-color:#FFAE70; }
+.visitor-message:nth-child(6n+3) { border-left-color:#FFD84D; }
+.visitor-message:nth-child(6n+4) { border-left-color:#B99BE8; }
+.visitor-message:nth-child(6n+5) { border-left-color:#62B9ED; }
+.visitor-message:nth-child(6n+6) { border-left-color:#91C978; }
+
+.visitor-message:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(48,40,62,0.09);
+}
+
+.visitor-message-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px solid #EEE5F5;
+}
+
+.visitor-message h4 {
+  margin:0;
+  color:#30283E;
+  font-size:1.05rem;
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+
+.btn-delete-message {
+  flex-shrink:0;
+  width:35px;
+  height:35px;
+  border:none;
+  border-radius:9px;
+  background:#FDE8E8;
+  color:#B83232;
+  font-size:1rem;
+}
+
+.btn-delete-message:hover {
+  background:#F5B7B7;
+  transform:scale(1.06);
+}
+
+.visitor-email {
+  display:inline-block;
+  max-width:100%;
+  margin:14px 0;
+  padding:7px 11px;
+  border-radius:9px;
+  background:#F2ECFF;
+  color:#7956A8;
+  font-size:0.85rem;
+  overflow-wrap:anywhere;
+}
+
+.visitor-content {
+  min-height:45px;
+  margin:5px 0 15px;
+  padding:13px;
+  border-radius:10px;
+  background:#F8F5FA;
+  color:#51485B;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.visitor-message small {
+  display:block;
+  padding-top:10px;
+  border-top:1px solid #EEE5F5;
+  color:#8D8296;
+  font-size:0.8rem;
+}
+
+.empty-messages {
+  padding:25px;
+  border-radius:12px;
+  background:#F8F5FA;
+  color:#7956A8;
+  text-align:center;
+  font-weight:700;
+}
+
+/* ---------- FENETRES DE CONFIRMATION ---------- */
+
+.confirmation-overlay,
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  padding:20px;
+  background:rgba(48,40,62,0.58);
+  backdrop-filter:blur(4px);
+}
+
+.confirmation-box,
+.modal {
+  width:100%;
+  max-width:420px;
+  padding:30px;
+  border:1px solid #F0E5F5;
+  border-radius:22px;
+  background:#FFFFFF;
+  box-shadow:0 15px 45px rgba(0,0,0,0.2);
+  text-align:center;
+  animation:adminModalIn 0.25s ease;
+}
+
+@keyframes adminModalIn {
+  from {
+    opacity:0;
+    transform:translateY(12px) scale(0.97);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.confirmation-box h3,
+.modal h3 {
+  margin:10px 0 15px;
+  color:#7956A8;
+  font-size:1.25rem;
+  font-weight:900;
+}
+
+.confirmation-box p,
+.modal p {
+  color:#62596B;
+  line-height:1.7;
+}
+
+.warning-text {
+  color:#B83232!important;
+  font-weight:800;
+}
+
+.confirmation-actions,
+.modal-actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.confirmation-actions .btn-cancel,
+.modal-actions .btn-cancel {
+  padding:10px 22px;
+  border:2px solid #DCD0E9;
+  border-radius:23px;
+  background:#FFFFFF;
+  color:#7956A8;
+  font-weight:800;
+}
+
+.btn-confirm-delete,
+.btn-danger {
+  padding:10px 22px;
+  border:none;
+  border-radius:23px;
+  background:#D94C59;
+  color:#FFFFFF;
+  font-weight:850;
+}
+
+.btn-confirm-delete:hover,
+.btn-danger:hover {
+  background:#B83232;
+  transform:translateY(-2px);
+}
+
+.btn-confirm-delete:disabled,
+.confirmation-actions .btn-cancel:disabled {
+  opacity:0.55;
+  cursor:not-allowed;
+}
+
+.modal-icon {
+  font-size:2.6rem;
+}
+
+/* ---------- MENUS DE CHOIX GIFTMATCH ---------- */
+
+.admin-page .field select {
+  width:100%;
+  max-width:300px;
+  min-height:49px;
+  padding:12px 42px 12px 15px;
+  border:2px solid #E2D5F0;
+  border-radius:14px;
+  background-color:#FFF8FC;
+  color:#30283E;
+  font-size:0.97rem;
+  font-weight:750;
+  cursor:pointer;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23B99BE8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 15px center;
+  box-shadow:0 3px 10px rgba(185,155,232,0.08);
+  transition:all 0.25s ease;
+}
+
+.admin-page .filters select {
+  width:auto;
+  min-width:230px;
+  max-width:280px;
+  min-height:49px;
+  padding:12px 42px 12px 15px;
+  border:2px solid #E2D5F0;
+  border-radius:14px;
+  background-color:#FFF8FC;
+  color:#30283E;
+  font-size:0.97rem;
+  font-weight:750;
+  cursor:pointer;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23B99BE8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 15px center;
+  box-shadow:0 3px 10px rgba(185,155,232,0.08);
+  transition:all 0.25s ease;
+}
+
+.admin-page .field select:hover,
+.admin-page .filters select:hover {
+  border-color:#B99BE8;
+  background-color:#F8F1FF;
+  box-shadow:0 5px 14px rgba(185,155,232,0.15);
+  transform:translateY(-1px);
+}
+
+.admin-page .field select:focus,
+.admin-page .filters select:focus {
+  border-color:#B99BE8;
+  background-color:#FFFFFF;
+  box-shadow:0 0 0 4px rgba(185,155,232,0.18);
+}
+
+.admin-page .field select option,
+.admin-page .filters select option {
+  padding:12px;
+  background:#FFFFFF;
+  color:#30283E;
+  font-weight:650;
+}
+
+.admin-page .field select option:first-child,
+.admin-page .filters select option:first-child {
+  color:#A79DAD;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:900px) {
+  .admin-header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .admin-actions {
+    justify-content:flex-start;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .messages-header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:600px) {
+  .admin-page {
+    margin:15px auto;
+    padding:12px;
+  }
+
+  .admin-header {
+    padding:22px 18px;
+  }
+
+  .admin-header h2 {
+    font-size:1.4rem;
+  }
+
+  .admin-actions {
+    width:100%;
+    gap:8px;
+  }
+
+  .admin-actions > * {
+    font-size:0.82rem;
+  }
+
+  .btn-logout,
+  .btn-messages {
+    padding:9px 12px;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .gift-form {
+    padding:20px 15px;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .form-actions {
+    flex-direction:column;
+  }
+
+  .form-actions button {
+    width:100%;
+  }
+
+  .filters {
+    justify-content:stretch;
+  }
+
+  .admin-page .filters select {
+    width:100%;
+    min-width:0;
+    max-width:none;
+  }
+
+  .admin-page .field select {
+    max-width:100%;
+  }
+
+  .visitor-messages {
+    padding:18px 14px;
+  }
+
+  .messages-actions {
+    width:100%;
+  }
+
+  .messages-actions button {
+    flex:1;
+  }
+
+  .message-search,
+  .message-date-filter {
+    min-width:100%;
+  }
+
+  .btn-reset-filters {
+    width:100%;
+  }
+
+  .messages-list {
+    grid-template-columns:1fr;
+  }
+
+  .confirmation-box,
+  .modal {
+    padding:23px 18px;
+  }
 }

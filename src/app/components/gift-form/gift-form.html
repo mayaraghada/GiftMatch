@@ -1,16 +1,27 @@
-<section id="trouver">
+<section id="trouver" class="find-section">
+  <span class="find-label">✨ VOTRE CADEAU IDÉAL</span>
+
   <h2 class="section-title">Trouver un cadeau</h2>
-  <p class="section-subtitle">Indiquez au moins un critère, on s'occupe du reste</p>
+  <p class="section-subtitle">Quelques informations et nous trouverons des idées qui feront plaisir !</p>
 
   @if (errorMessage) {
     <p class="error">{{ errorMessage }}</p>
   }
 
   <form class="search-form" (ngSubmit)="search()">
+
+    <div class="form-intro">
+      <span>🎀</span>
+      <div>
+        <h3>Personnalisons votre recherche</h3>
+        <p>Indiquez au moins un critère pour découvrir nos suggestions.</p>
+      </div>
+    </div>
+
     <div class="field">
-      <label for="occasion">Occasion</label>
+      <label for="occasion">🎉 Occasion</label>
       <select id="occasion" name="occasion" [(ngModel)]="occasion">
-        <option value="">Toutes</option>
+        <option value="">Toutes les occasions</option>
         @for (o of occasions; track o) {
           <option [value]="o">{{ o }}</option>
         }
@@ -18,23 +29,33 @@
     </div>
 
     <div class="field">
-      <label for="age">Âge de la personne</label>
+      <label for="age">🎂 Âge de la personne</label>
       <input id="age" name="age" type="number" min="0" placeholder="Ex : 25" [(ngModel)]="age">
     </div>
 
     <div class="field">
-      <label for="budget">Budget maximum (DT)</label>
+      <label for="budget">💰 Budget maximum (DT)</label>
       <input id="budget" name="budget" type="number" min="0" placeholder="Ex : 60" [(ngModel)]="budget">
     </div>
 
     <div class="field">
-      <label for="interest">Centre d'intérêt</label>
-      <input id="interest" name="interest" type="text" placeholder="Ex : Sport" [(ngModel)]="interest">
+      <label for="interest">💡 Centre d'intérêt</label>
+
+      <select id="interest" name="interest" [(ngModel)]="interest" [disabled]="interests.length===0">
+        <option value="">Tous les centres d'intérêt</option>
+        @for (i of interests; track i) {
+          <option [value]="i">{{i}}</option>
+        }
+      </select>
+
+      @if (interests.length===0) {
+        <small>Chargement des centres d'intérêt...</small>
+      }
     </div>
 
     <div class="actions">
-      <button type="submit" class="btn">🔍 Rechercher</button>
-      <button type="button" class="btn-reset" (click)="reset()">Réinitialiser</button>
+      <button type="submit" class="search-btn">🔍 Rechercher des cadeaux <span>→</span></button>
+      <button type="button" class="btn-reset" (click)="reset()">↻ Réinitialiser</button>
     </div>
 
     @if (formError) {
@@ -43,7 +64,13 @@
   </form>
 
   @if (searched) {
-    <h3 class="results-title">{{ results.length }} idée(s) trouvée(s)</h3>
+    <div class="results-heading">
+      <span>🎁</span>
+      <div>
+        <h3 class="results-title">{{ results.length }} idée(s) trouvée(s)</h3>
+        <p>Voici les cadeaux qui correspondent à votre recherche</p>
+      </div>
+    </div>
 
     @if (results.length === 0) {
       <p class="empty">Aucun cadeau ne correspond. Essayez d'élargir vos critères. 🙂</p>
@@ -52,9 +79,12 @@
     <div class="gift-grid">
       @for (gift of results; track gift.id) {
         <div class="gift-card">
-          <img [src]="gift.image" [alt]="gift.name">
-          <div class="gift-body">
+          <div class="gift-image">
+            <img [src]="gift.image" [alt]="gift.name">
             <span class="badge">{{ gift.category }}</span>
+          </div>
+
+          <div class="gift-body">
             <h3>{{ gift.name }}</h3>
             <p class="price">{{ gift.price }} DT</p>
             <p class="desc">{{ gift.description }}</p>

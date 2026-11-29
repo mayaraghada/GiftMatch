@@ -1,6 +1,8 @@
-<section id="cadeaux">
+<section id="cadeaux" class="gifts-section">
+  <span class="gifts-label">🎀 NOTRE SÉLECTION</span>
+
   <h2 class="section-title">Cadeaux les plus pertinents</h2>
-  <p class="section-subtitle">Nos idées coups de cœur</p>
+  <p class="section-subtitle">Des idées coups de cœur pour faire plaisir à vos proches</p>
 
   @if (errorMessage()) {
     <p class="error">{{ errorMessage() }}</p>
@@ -9,17 +11,28 @@
   <div class="gift-grid">
     @for (gift of gifts(); track gift.id) {
       <div class="gift-card">
-        <img [src]="gift.image" [alt]="gift.name">
-        <div class="gift-body">
+        <div class="gift-image">
+          <img [src]="gift.image" [alt]="gift.name">
           <span class="badge">{{ gift.category }}</span>
+        </div>
+
+        <div class="gift-body">
           <h3>{{ gift.name }}</h3>
+
           <p class="price">{{ gift.price }} DT</p>
+
           <p class="desc">{{ gift.description }}</p>
-          <p class="why">🎯 {{ gift.occasion }} · {{ gift.interest }}</p>
+
+          <div class="gift-details">
+            <span>🎯 {{ gift.occasion }}</span>
+            <span>💡 {{ gift.interest }}</span>
+          </div>
         </div>
       </div>
     }
   </div>
-  
-  <a routerLink="/cadeaux" class="all-gifts-btn">Voir tous les cadeaux →</a>
+
+  <a routerLink="/cadeaux" class="all-gifts-btn">
+    Découvrir tous les cadeaux <span>→</span>
+  </a>
 </section>

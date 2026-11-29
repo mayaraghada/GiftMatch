@@ -1,65 +1,199 @@
-/* You can add global styles to this file, and also import other style files */
 :root {
-  --primary: #e63e6d;
-  --primary-dark: #c92d59;
-  --dark: #2d2a3e;
-  --light: #fff5f8;
-  --accent: #ffb703;
+  --primary:#F28AA0;
+  --primary-dark:#DB6682;
+  --rose:#F28AA0;
+  --orange:#FFAE70;
+  --yellow:#FFD84D;
+  --purple:#B99BE8;
+  --blue:#62B9ED;
+  --green:#91C978;
+  --dark:#30283E;
+  --text:#62596B;
+  --light:#FFF9F6;
+  --white:#FFFFFF;
+  --border:#F0E5E5;
+  --shadow:0 8px 25px rgba(48,40,62,0.08);
+  --shadow-hover:0 14px 32px rgba(48,40,62,0.14);
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
+/* Scrollbar GiftMatch multicolore */
 html {
-  scroll-behavior: smooth;   /* défilement fluide vers les sections */
-  scroll-padding-top: 70px;  /* évite que le menu cache le titre */
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+  scrollbar-width:auto;
+  scrollbar-color:#F28AA0 #FFF0F2;
 }
 
+html::-webkit-scrollbar {
+  width:24px;
+}
+
+html::-webkit-scrollbar-track {
+  background:linear-gradient(
+    180deg,
+    #F28AA0 0%,
+    #FFAE70 20%,
+    #FFD84D 40%,
+    #91C978 60%,
+    #62B9ED 80%,
+    #B99BE8 100%
+  );
+  border-radius:20px;
+  border:3px solid #FFFFFF;
+}
+
+html::-webkit-scrollbar-thumb {
+  background:linear-gradient(
+    180deg,
+    #F28AA0 0%,
+    #FFAE70 20%,
+    #FFD84D 40%,
+    #91C978 60%,
+    #62B9ED 80%,
+    #B99BE8 100%
+  );
+  border:4px solid #FFFFFF;
+  border-radius:20px;
+  min-height:70px;
+  box-shadow:0 2px 8px rgba(48,40,62,0.2);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background:linear-gradient(
+    180deg,
+    #B99BE8,
+    #62B9ED,
+    #91C978,
+    #FFD84D,
+    #FFAE70,
+    #F28AA0
+  );
+}
+
+/* Corps de la page */
 body {
-  margin: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  color: var(--dark);
-  line-height: 1.6;
+  margin:0;
+  font-family:'Segoe UI',Arial,sans-serif;
+  color:var(--dark);
+  background:var(--light);
+  line-height:1.7;
+  overflow-x:hidden;
 }
 
+/* Sections */
 section {
-  padding: 70px 20px;
-  text-align: center;
+  padding:85px 25px;
+  text-align:center;
 }
 
 .section-title {
-  font-size: 2rem;
-  margin-bottom: 10px;
-  color: var(--dark);
+  font-size:2.35rem;
+  font-weight:850;
+  line-height:1.25;
+  margin:0 0 14px;
+  color:var(--dark);
+  letter-spacing:-0.7px;
 }
 
 .section-subtitle {
-  color: #777;
-  margin-bottom: 40px;
+  color:var(--text);
+  font-size:1.05rem;
+  margin:0 0 45px;
 }
 
+/* Boutons */
 .btn {
-  display: inline-block;
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 12px 28px;
-  border-radius: 30px;
-  font-size: 1rem;
-  cursor: pointer;
-  text-decoration: none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--primary);
+  color:var(--dark);
+  border:2px solid transparent;
+  padding:13px 30px;
+  border-radius:30px;
+  font-size:1rem;
+  font-weight:750;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all 0.3s ease;
+  box-shadow:0 5px 15px rgba(242,138,160,0.3);
 }
 
 .btn:hover {
-  background: var(--primary-dark);
+  background:var(--purple);
+  color:var(--dark);
+  transform:translateY(-3px);
+  box-shadow:0 9px 22px rgba(185,155,232,0.3);
 }
 
+/* Interactions */
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:3px;
+}
+
+input,select,textarea {
+  font:inherit;
+}
+
+/* Images */
+img {
+  max-width:100%;
+}
+
+/* Administration */
 app-admin {
-  display: block;
-  width: 100%;
+  display:block;
+  width:100%;
 }
 
-body {
-  overflow-x: hidden;
+/* Sélection du texte */
+::selection {
+  background:var(--yellow);
+  color:var(--dark);
+}
+
+/* Tablettes et petits écrans */
+@media(max-width:768px) {
+  section {
+    padding:65px 18px;
+  }
+
+  .section-title {
+    font-size:1.9rem;
+  }
+
+  .section-subtitle {
+    font-size:0.98rem;
+    margin-bottom:32px;
+  }
+}
+
+/* Téléphones */
+@media(max-width:480px) {
+  section {
+    padding:50px 15px;
+  }
+
+  .section-title {
+    font-size:1.65rem;
+  }
+
+  .btn {
+    padding:11px 23px;
+    font-size:0.95rem;
+  }
 }
