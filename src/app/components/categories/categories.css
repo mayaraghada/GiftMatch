@@ -141,8 +141,12 @@
   border-radius:17px;
 }
 
+.categories-layout.expanded .category-image {
+  height:175px;
+}
+
 .categories-layout.expanded .category-card img {
-  height:115px;
+  height:100%;
 }
 
 .categories-layout.expanded .category-card h3 {
